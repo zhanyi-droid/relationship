@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>人际关系行为困扰诊断量表 | 心理测试小游戏</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: linear-gradient(145deg, #e8f0fe 0%, #d9e4f5 100%);
+            font-family: 'Segoe UI', 'Roboto', 'Noto Sans', system-ui, -apple-system, sans-serif;
+            padding: 24px 16px 48px;
+            min-height: 100vh;
+        }
+        .game-container {
+            max-width: 880px;
+            margin: 0 auto;
+        }
+        /* 头部卡片 */
+        .hero {
+            background: white;
+            border-radius: 42px;
+            padding: 28px 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+            text-align: center;
+            border: 1px solid rgba(72, 120, 184, 0.2);
+        }
+        .hero h1 {
+            font-size: 1.9rem;
+            background: linear-gradient(135deg, #1a4d8c, #3b82f6);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 10px;
+            letter-spacing: -0.3px;
+        }
+        .hero .sub {
+            color: #2c3e66;
+            font-weight: 500;
+            border-top: 2px solid #eef2fa;
+            padding-top: 14px;
+            margin-top: 10px;
+            font-size: 0.95rem;
+        }
+        .score-badge {
+            background: #f0f6ff;
+            border-radius: 60px;
+            padding: 12px 18px;
+            margin: 18px 0 8px;
+            display: inline-flex;
+            align-items: baseline;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .score-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #0a58ca;
+            line-height: 1;
+        }
+        .score-label {
+            font-weight: 600;
+            color: #1e3a6b;
+        }
+        /* 进度条 */
+        .progress-area {
+            background: #ffffffcc;
+            backdrop-filter: blur(4px);
+            border-radius: 60px;
+            padding: 6px 14px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #1f3b62;
+        }
+        .progress-bar-bg {
+            background: #cddfef;
+            border-radius: 40px;
+            height: 10px;
+            width: 180px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            background: #3b82f6;
+            width: 0%;
+            height: 100%;
+            border-radius: 40px;
+            transition: width 0.2s ease;
+        }
+        /* 题目卡片 */
+        .question-card {
+            background: white;
+            border-radius: 40px;
+            padding: 28px 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: all 0.2s;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        .q-num {
+            display: inline-block;
+            background: #eef3ff;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #1e5abf;
+            margin-bottom: 18px;
+        }
+        .q-text {
+            font-size: 1.32rem;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 28px;
+            color: #14273e;
+        }
+        .options {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .opt-btn {
+            background: #f8fafd;
+            border: 2px solid #dce5f0;
+            border-radius: 60px;
+            padding: 12px 32px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #2c3e66;
+            flex: 1;
+            min-width: 110px;
+            text-align: center;
+        }
+        .opt-btn.selected {
+            background: #1e5abf;
+            border-color: #1e5abf;
+            color: white;
+            box-shadow: 0 6px 12px rgba(30,90,191,0.2);
+        }
+        .opt-btn:hover:not(.selected) {
+            background: #e9f0fe;
+            border-color: #b9cef0;
+            transform: scale(0.98);
+        }
+        /* 导航区 */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            margin: 10px 0 20px;
+        }
+        button {
+            background: white;
+            border: none;
+            padding: 14px 22px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            border: 1px solid #cddfef;
+        }
+        .btn-primary {
+            background: #1e5abf;
+            color: white;
+            border: none;
+            box-shadow: 0 6px 14px rgba(30,90,191,0.25);
+        }
+        .btn-primary:hover {
+            background: #0f4a9f;
+            transform: translateY(-2px);
+        }
+        .btn-outline {
+            background: #ffffffdd;
+        }
+        .btn-outline:hover {
+            background: white;
+            border-color: #8bb3e0;
+        }
+        /* 结果面板 */
+        .result-panel {
+            background: white;
+            border-radius: 48px;
+            padding: 32px 28px;
+            margin-top: 20px;
+            box-shadow: 0 18px 32px rgba(0,0,0,0.1);
+            border-top: 6px solid #3b82f6;
+        }
+        .result-title {
+            font-size: 1.7rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            color: #0b2b4f;
+        }
+        .result-desc {
+            font-size: 1.1rem;
+            line-height: 1.5;
+            color: #2c3e50;
+            margin: 18px 0;
+        }
+        .badge-interval {
+            background: #eef3fc;
+            padding: 8px 18px;
+            border-radius: 60px;
+            display: inline-block;
+            font-weight: 700;
+        }
+        footer {
+            text-align: center;
+            margin-top: 42px;
+            font-size: 0.75rem;
+            color: #4a627a;
+        }
+        @media (max-width: 560px) {
+            .q-text { font-size: 1.1rem; }
+            .opt-btn { padding: 10px 16px; font-size: 1rem; }
+            .hero h1 { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="game-container">
+    <div class="hero">
+        <h1>🤝 人际关系行为困扰诊断量表</h1>
+        <div class="sub">大学生人际关系 · 28题简易诊断 | 根据真实感受作答</div>
+        <div class="score-badge">
+            <span class="score-label">当前总分</span>
+            <span class="score-number" id="totalScoreDisplay">0</span>
+            <span class="score-label">/ 28 分</span>
+        </div>
+        <div class="progress-area">
+            <span>📋 答题进度</span>
+            <div class="progress-bar-bg"><div class="progress-fill" id="progressFill"></div></div>
+            <span id="progressText">0 / 28</span>
+        </div>
+    </div>
+
+    <!-- 题目容器 -->
+    <div id="quizArea"></div>
+
+    <!-- 底部导航按钮组 -->
+    <div class="nav-buttons">
+        <button id="prevBtn" class="btn-outline" disabled>◀ 上一题</button>
+        <button id="nextBtn" class="btn-primary">下一题 ▶</button>
+    </div>
+    <div style="text-align: center; margin-top: 6px;">
+        <button id="resetBtn" style="background:#f2f2f2; border:1px solid #ccc;">🔄 重置所有答案</button>
+    </div>
+
+    <!-- 结果显示区 (一开始隐藏) -->
+    <div id="resultArea" class="result-panel" style="display: none;"></div>
+    <footer>© 心理测试小游戏 · 基于标准化大学生人际关系行为困扰量表 | 结果仅供参考</footer>
+</div>
+
+<script>
+    // ---------- 从网页提取的 28 个问题 ----------
+    const QUESTIONS = [
+        "关于自己的烦恼有口难开。",
+        "和生人见面感觉不自然。",
+        "过分地羡慕和忌妒别人。",
+        "与异性交往太少。",
+        "对连续不断的会谈感到困难。",
+        "在社交场合，感到紧张。",
+        "时常伤害别人。",
+        "与异性来往感觉不自然。",
+        "与一大群朋友在一起，常感到孤寂或失落。",
+        "极易受窘。",
+        "与别人不能和睦相处。",
+        "不知道与异性如何适可而止。",
+        "当不熟悉的人对自己倾诉他（她）的生平遭遇，以求同情时，自己常感到不自在。",
+        "担心别人对自己有什么坏印象。",
+        "总是尽力使别人赏识自己。",
+        "暗自思慕异性。",
+        "时常避免表达自己的感受。",
+        "对自己的仪表（容貌）缺乏信心。",
+        "讨厌某人或被某人所讨厌。",
+        "瞧不起异性。",
+        "不能专注地倾听。",
+        "自己的烦恼无人可申诉。",
+        "受别人排斥，感到冷漠。",
+        "被异性瞧不起。",
+        "不能广泛地听取各种意见和看法。",
+        "自己常因受伤害而暗自伤心。",
+        "常被别人谈论、愚弄。",
+        "与异性交往不知如何更好地相处。"
+    ];
+
+    // 存储用户答案: null=未选, true=是(1分), false=否(0分)
+    let userAnswers = new Array(28).fill(null);
+    let currentIndex = 0;   // 0-indexed, 当前显示第几题
+
+    // DOM 元素
+    const quizArea = document.getElementById("quizArea");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const totalScoreDisplay = document.getElementById("totalScoreDisplay");
+    const progressFill = document.getElementById("progressFill");
+    const progressText = document.getElementById("progressText");
+    const resultArea = document.getElementById("resultArea");
+
+    // 计算总分并更新顶部UI (根据所有已选答案)
+    function computeTotalScore() {
+        let sum = 0;
+        for (let i = 0; i < userAnswers.length; i++) {
+            if (userAnswers[i] === true) sum += 1;   // 选「是」得1分
+            // 选「否」或未选均不加分
+        }
+        return sum;
+    }
+
+    function updateHeaderAndProgress() {
+        const total = computeTotalScore();
+        totalScoreDisplay.innerText = total;
+        const answeredCount = userAnswers.filter(a => a !== null).length;
+        const percent = (answeredCount / 28) * 100;
+        progressFill.style.width = `${percent}%`;
+        progressText.innerText = `${answeredCount} / 28`;
+    }
+
+    // 生成当前题目的HTML (绑定已选中的状态)
+    function renderCurrentQuestion() {
+        const q = QUESTIONS[currentIndex];
+        const currentAnswer = userAnswers[currentIndex]; // true / false / null
+        const isYesSelected = (currentAnswer === true);
+        const isNoSelected = (currentAnswer === false);
+
+        const html = `
+            <div class="question-card">
+                <div class="q-num">第 ${currentIndex+1} / 28 题</div>
+                <div class="q-text">${escapeHtml(q)}</div>
+                <div class="options">
+                    <div class="opt-btn ${isYesSelected ? 'selected' : ''}" data-choice="yes">✅ 是</div>
+                    <div class="opt-btn ${isNoSelected ? 'selected' : ''}" data-choice="no">❌ 否</div>
+                </div>
+            </div>
+        `;
+        quizArea.innerHTML = html;
+
+        // 绑定选项按钮事件
+        const yesBtn = quizArea.querySelector('.opt-btn[data-choice="yes"]');
+        const noBtn = quizArea.querySelector('.opt-btn[data-choice="no"]');
+        if (yesBtn) {
+            yesBtn.addEventListener('click', () => selectAnswer(true));
+        }
+        if (noBtn) {
+            noBtn.addEventListener('click', () => selectAnswer(false));
+        }
+    }
+
+    // 选择答案 (是/否)
+    function selectAnswer(value) {
+        if (userAnswers[currentIndex] === value) return; // 已选中相同选项，不做变动
+        userAnswers[currentIndex] = value;
+        updateHeaderAndProgress();
+        renderCurrentQuestion();  // 重新渲染更新高亮样式
+        // 可选: 自动跳转下一题(增强体验)
+        // 如果当前不是最后一题，自动进入下一题 (小游戏特性)
+        if (currentIndex < 27) {
+            setTimeout(() => {
+                goToNext();
+            }, 180);
+        } else {
+            // 如果最后一题刚做完，立即显示结果（无需再点提交）
+            showResultIfComplete();
+        }
+    }
+
+    // 切换题目
+    function goToPrev() {
+        if (currentIndex > 0) {
+            currentIndex--;
+            renderCurrentQuestion();
+            updateNavButtons();
+        }
+        // 如果结果区域显示，切换题目时隐藏结果
+        if (resultArea.style.display !== 'none') {
+            resultArea.style.display = 'none';
+        }
+    }
+
+    function goToNext() {
+        if (currentIndex < 27) {
+            currentIndex++;
+            renderCurrentQuestion();
+            updateNavButtons();
+            if (resultArea.style.display !== 'none') {
+                resultArea.style.display = 'none';
+            }
+        } else {
+            // 已经在最后一题, 显示最终诊断结果
+            showResultIfComplete();
+        }
+    }
+
+    function updateNavButtons() {
+        prevBtn.disabled = (currentIndex === 0);
+        if (currentIndex === 27) {
+            nextBtn.innerText = "✨ 查看结果 ✨";
+        } else {
+            nextBtn.innerText = "下一题 ▶";
+        }
+    }
+
+    // 检查是否答完所有题目，然后展示诊断报告
+    function showResultIfComplete() {
+        const allAnswered = userAnswers.every(a => a !== null);
+        if (!allAnswered) {
+            // 提示未答完题
+            alert(`还差 ${userAnswers.filter(a => a === null).length} 题未完成，请全部答完后再查看专业结果~`);
+            return;
+        }
+        const totalScore = computeTotalScore();
+        let levelText = "";
+        let suggestionHtml = "";
+        // 严格按网页区间诊断
+        if (totalScore >= 0 && totalScore <= 8) {
+            levelText = "✨ 困扰较少 · 人缘很好 ✨";
+            suggestionHtml = `你在与朋友相处上的困扰较少。你善于交谈，性格比较开朗，主动，关心别人。你对周围的朋友都比较好，愿意和他们在一起，他们也都喜欢你，你们相处得不错。而且你能从与朋友的相处中得到许多乐趣，你的生活比较充实丰富多彩，与异性朋友也相处得很好。一句话，你不存在或较少存在交友方面的困扰，善于与朋友相处，人缘很好，能获得许多人的好感与赞同。`;
+        } 
+        else if (totalScore >= 9 && totalScore <= 14) {
+            levelText = "🌊 一定程度的困扰 · 人缘一般 🌊";
+            suggestionHtml = `你与朋友相处存在一定程度的困扰。你的人缘一般，换句话说，你和朋友的关系并不牢固，时好时坏，经常处在一种起伏之中。可以多留意自己的交往模式，尝试更主动地沟通与共情。`;
+        } 
+        else if (totalScore >= 15 && totalScore <= 28) {
+            if (totalScore >= 20) {
+                levelText = "⚠️ 严重困扰 · 行为困扰程度很严重 ⚠️";
+                suggestionHtml = `你的总分达到 ${totalScore} 分（超过20分），表明你的人际关系行为困扰程度很严重。你可能不善于交谈，也可能是一个性格孤僻的人，不够开朗，或者有明显的自高自大等行为。建议寻求专业心理支持或参加人际成长团体。`;
+            } else {
+                levelText = "⚠️ 困扰比较严重 ⚠️";
+                suggestionHtml = `总分在15~28分之间，表明你同朋友相处的行为困扰比较严重。你可能不善于交谈，或性格较为内向，人际交往中容易感到压力。适当参加社交训练或进行心理咨询会带来改善。`;
+            }
+        }
+
+        // 生成最终结果面板
+        const resultHtml = `
+            <div class="result-title">📊 你的诊断结果</div>
+            <div><span class="badge-interval">总分 ${totalScore} 分 (范围 0~28)</span></div>
+            <div style="margin-top: 16px; font-size: 1.3rem; font-weight:bold;">${levelText}</div>
+            <div class="result-desc">${suggestionHtml}</div>
+            <hr style="margin: 20px 0; opacity:0.3;">
+            <div style="font-size:0.9rem; color:#3b5a7c;">✅ 该量表为大学生人际关系行为困扰诊断量表，每选「是」计1分，「否」计0分。<br>
+            📌 诊断区间依据网页原文：0-8分(困扰较少) / 9-14分(一定困扰) / 15-28分(困扰严重，20分以上表示行为困扰程度很严重)。</div>
+            <button id="restartGameBtn" style="margin-top: 28px; background:#1e5abf; color:white; padding:12px 24px;">🔄 重新测评</button>
+        `;
+        resultArea.innerHTML = resultHtml;
+        resultArea.style.display = "block";
+        // 重新绑定重置按钮（内部重置）
+        const restartBtn = document.getElementById("restartGameBtn");
+        if (restartBtn) {
+            restartBtn.addEventListener("click", () => resetAll());
+        }
+
+        // 滑动到结果位置
+        resultArea.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    // 重置整个测试
+    function resetAll() {
+        userAnswers = new Array(28).fill(null);
+        currentIndex = 0;
+        updateHeaderAndProgress();
+        renderCurrentQuestion();
+        updateNavButtons();
+        resultArea.style.display = "none";
+        // 清除高亮滚动
+    }
+
+    // 简易防XSS
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+            return c;
+        });
+    }
+
+    // 事件绑定
+    prevBtn.addEventListener("click", goToPrev);
+    nextBtn.addEventListener("click", goToNext);
+    resetBtn.addEventListener("click", resetAll);
+
+    // 初始化
+    function init() {
+        renderCurrentQuestion();
+        updateHeaderAndProgress();
+        updateNavButtons();
+        resultArea.style.display = "none";
+    }
+    init();
+</script>
+</body>
+</html>
